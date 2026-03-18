@@ -58,6 +58,9 @@ class ConsoleGameUI:
                 game.stop_game()
                 self._output("Игра завершена по команде пользователя.")
                 return
+            if user_input == "история":
+                self._print_history(game)
+                continue
             try:
                 result = game.make_guess(user_input)
             except ValueError as error:
@@ -73,3 +76,15 @@ class ConsoleGameUI:
     def _format_turn_result(bulls: int, cows: int) -> str:
         """Форматирует результат игрового хода."""
         return f"Результат: быки={bulls}, коровы={cows}."
+
+    def _print_history(self, game: BullsAndCowsGame) -> None:
+        """Печатает историю попыток в ходе игры."""
+        self._output("История попыток:")
+        history = game.get_history()
+        if not history:
+            self._output("История пуста.")
+            return
+        for attempt in history:
+            self._output(
+                f"#{attempt.attempt_number}: {attempt.guess} -> быки={attempt.bulls}, коровы={attempt.cows}"
+            )
