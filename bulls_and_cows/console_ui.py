@@ -9,6 +9,8 @@ RULES_TEXT = [
     "Угадайте секретное число из 4 уникальных цифр.",
 ]
 EXIT_COMMAND = "выход"
+NEW_GAME_COMMAND = "новая"
+HISTORY_COMMAND = "история"
 MENU_PROMPT = "Введите команду: новая или выход."
 EXIT_MESSAGE = "Работа программы завершена."
 
@@ -41,7 +43,7 @@ class ConsoleGameUI:
             if command == EXIT_COMMAND:
                 self._output(EXIT_MESSAGE)
                 return
-            if command == "новая":
+            if command == NEW_GAME_COMMAND:
                 self._play_single_game()
                 continue
             self._output("Неизвестная команда меню. Введите «новая» или «выход».")
@@ -58,7 +60,7 @@ class ConsoleGameUI:
                 game.stop_game()
                 self._output("Игра завершена по команде пользователя.")
                 return
-            if user_input == "история":
+            if user_input == HISTORY_COMMAND:
                 self._print_history(game)
                 continue
             try:
