@@ -20,3 +20,11 @@ class ConsoleGameUI:
         """Печатает краткие правила игры."""
         for line in RULES_TEXT:
             self._output(line)
+
+    def run(self) -> None:
+        """Запускает цикл стартового меню приложения."""
+        self.show_rules()
+        self._output("Введите команду: новая или выход.")
+        command = self._input().strip().lower()
+        if command == "выход":
+            self._output("Работа программы завершена.")
