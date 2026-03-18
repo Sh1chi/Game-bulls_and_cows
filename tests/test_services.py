@@ -54,6 +54,19 @@ class TestGuessValidation(unittest.TestCase):
             "Ожидалось сообщение об ошибке для пустой строки догадки.",
         )
 
+    def test_validate_guess_rejects_repeated_digits(self):
+        """Догадка с повторяющимися цифрами должна отклоняться."""
+        expected = "Догадка должна содержать 4 уникальные цифры."
+        try:
+            validate_guess("1223")
+            actual = ""
+        except ValueError as error:
+            actual = str(error)
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось сообщение о необходимости 4 уникальных цифр в догадке.",
+        )
+
 
 class TestSecretGeneration(unittest.TestCase):
     """Тесты генерации секрета."""
