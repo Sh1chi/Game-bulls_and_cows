@@ -2,6 +2,8 @@
 
 from bulls_and_cows.services import calculate_bulls_and_cows, validate_guess, validate_secret
 
+WIN_BULLS_COUNT = 4
+
 
 class BullsAndCowsGame:
     """Сущность одной игровой сессии."""
@@ -33,6 +35,6 @@ class BullsAndCowsGame:
         self._attempts_count += 1
         result = {"attempt_number": self._attempts_count, "guess": guess, "bulls": bulls, "cows": cows}
         self._history.append(result)
-        if bulls == 4:
+        if bulls == WIN_BULLS_COUNT:
             self._status = "WON"
         return result
