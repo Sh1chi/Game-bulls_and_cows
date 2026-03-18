@@ -59,3 +59,15 @@ class BullsAndCowsGame:
         """Завершает игру по команде пользователя."""
         if self._status == STATUS_ACTIVE:
             self._status = STATUS_STOPPED_BY_USER
+
+    def is_active(self) -> bool:
+        """Возвращает True, если игра активна."""
+        return self._status == STATUS_ACTIVE
+
+    def is_won(self) -> bool:
+        """Возвращает True, если игра завершена победой."""
+        return self._status == STATUS_WON
+
+    def is_stopped_by_user(self) -> bool:
+        """Возвращает True, если игра завершена пользователем."""
+        return self._status == STATUS_STOPPED_BY_USER
