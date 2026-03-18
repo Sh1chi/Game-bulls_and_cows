@@ -2,6 +2,11 @@
 
 from collections.abc import Callable
 
+RULES_TEXT = [
+    "Правила игры «Быки и коровы»:",
+    "Угадайте секретное число из 4 уникальных цифр.",
+]
+
 
 class ConsoleGameUI:
     """Консольный слой взаимодействия с игроком."""
@@ -13,5 +18,5 @@ class ConsoleGameUI:
 
     def show_rules(self) -> None:
         """Печатает краткие правила игры."""
-        self._output("Правила игры «Быки и коровы»:")
-        self._output("Угадайте секретное число из 4 уникальных цифр.")
+        for line in RULES_TEXT:
+            self._output(line)
