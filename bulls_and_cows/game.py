@@ -8,6 +8,9 @@ from bulls_and_cows.services import (
 )
 
 WIN_BULLS_COUNT = 4
+STATUS_ACTIVE = "ACTIVE"
+STATUS_WON = "WON"
+STATUS_STOPPED_BY_USER = "STOPPED_BY_USER"
 
 
 class BullsAndCowsGame:
@@ -18,7 +21,7 @@ class BullsAndCowsGame:
         chosen_secret = self._resolve_secret(secret)
         validate_secret(chosen_secret)
         self._secret = chosen_secret
-        self._status = "ACTIVE"
+        self._status = STATUS_ACTIVE
         self._attempts_count = 0
         self._history: list = []
 
@@ -41,7 +44,7 @@ class BullsAndCowsGame:
 
     def make_guess(self, guess: str) -> dict:
         """Выполняет ход игрока и возвращает результат подсчёта."""
-        if self._status != "ACTIVE":
+        if self._status != STATUS_ACTIVE:
             raise RuntimeError("Игра завершена. Новые ходы запрещены.")
         validate_guess(guess)
         bulls, cows = calculate_bulls_and_cows(self._secret, guess)
@@ -49,5 +52,5 @@ class BullsAndCowsGame:
         result = {"attempt_number": self._attempts_count, "guess": guess, "bulls": bulls, "cows": cows}
         self._history.append(result)
         if bulls == WIN_BULLS_COUNT:
-            self._status = "WON"
+            self._status = STATUS_WON
         return result
