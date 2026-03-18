@@ -93,8 +93,8 @@ class ConsoleGameUI:
 
     def _print_history(self, game: BullsAndCowsGame) -> None:
         """Печатает историю попыток в ходе игры."""
-        self._output("История попыток:")
         history = game.get_history()
+        self._output("История попыток:")
         if not history:
             self._output("История пуста.")
             return
