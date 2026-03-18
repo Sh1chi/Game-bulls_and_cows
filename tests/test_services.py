@@ -3,7 +3,7 @@
 import random
 import unittest
 
-from bulls_and_cows.services import generate_secret, validate_secret
+from bulls_and_cows.services import calculate_bulls_and_cows, generate_secret, validate_secret
 
 
 class TestSecretValidation(unittest.TestCase):
@@ -44,6 +44,19 @@ class TestSecretGeneration(unittest.TestCase):
         self.assertTrue(
             actual == expected,
             "Ожидалось, что generate_secret вернёт строку из 4 уникальных цифр.",
+        )
+
+
+class TestBullsAndCowsCalculator(unittest.TestCase):
+    """Тесты подсчёта быков и коров."""
+
+    def test_calculate_returns_four_bulls_for_full_match(self):
+        """Полное совпадение должно давать 4 быка и 0 коров."""
+        expected = (4, 0)
+        actual = calculate_bulls_and_cows("1234", "1234")
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось 4 быка и 0 коров при полном совпадении секрета и догадки.",
         )
 
 
