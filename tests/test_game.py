@@ -18,5 +18,20 @@ class TestBullsAndCowsGameCreation(unittest.TestCase):
         )
 
 
+class TestBullsAndCowsInitialState(unittest.TestCase):
+    """Тесты начального состояния игры."""
+
+    def test_new_game_has_active_status_zero_attempts_and_empty_history(self):
+        """Новая игра должна быть активной и без попыток."""
+        game = BullsAndCowsGame(secret="1234")
+        expected = ("ACTIVE", 0, 0)
+        state = game.get_state()
+        actual = (state["status"], state["attempts_count"], len(state["history"]))
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось состояние ACTIVE, 0 попыток и пустая история в новой игре.",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
