@@ -26,6 +26,12 @@ def validate_secret(secret: str) -> None:
         raise ValueError("Секрет должен содержать 4 уникальные цифры.")
 
 
+def validate_guess(guess: str) -> None:
+    """Проверяет корректность пользовательской догадки."""
+    if guess == "":
+        raise ValueError("Догадка не должна быть пустой.")
+
+
 def calculate_bulls_and_cows(secret: str, guess: str) -> tuple[int, int]:
     """Возвращает количество быков и коров для пары секрет/догадка."""
     bulls = sum(1 for index, digit in enumerate(guess) if secret[index] == digit)
