@@ -60,6 +60,10 @@ class ConsoleGameUI:
                 game.stop_game()
                 self._output("Игра завершена по команде пользователя.")
                 return
+            if user_input == NEW_GAME_COMMAND:
+                game.stop_game()
+                self._output("Текущая сессия завершена. Возврат в меню новой игры.")
+                return
             if user_input == HISTORY_COMMAND:
                 self._print_history(game)
                 continue
