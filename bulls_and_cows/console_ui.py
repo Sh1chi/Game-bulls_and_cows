@@ -6,6 +6,9 @@ RULES_TEXT = [
     "Правила игры «Быки и коровы»:",
     "Угадайте секретное число из 4 уникальных цифр.",
 ]
+EXIT_COMMAND = "выход"
+MENU_PROMPT = "Введите команду: новая или выход."
+EXIT_MESSAGE = "Работа программы завершена."
 
 
 class ConsoleGameUI:
@@ -24,7 +27,7 @@ class ConsoleGameUI:
     def run(self) -> None:
         """Запускает цикл стартового меню приложения."""
         self.show_rules()
-        self._output("Введите команду: новая или выход.")
+        self._output(MENU_PROMPT)
         command = self._input().strip().lower()
-        if command == "выход":
-            self._output("Работа программы завершена.")
+        if command == EXIT_COMMAND:
+            self._output(EXIT_MESSAGE)
