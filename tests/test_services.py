@@ -3,7 +3,12 @@
 import random
 import unittest
 
-from bulls_and_cows.services import calculate_bulls_and_cows, generate_secret, validate_secret
+from bulls_and_cows.services import (
+    calculate_bulls_and_cows,
+    generate_secret,
+    validate_guess,
+    validate_secret,
+)
 
 
 class TestSecretValidation(unittest.TestCase):
@@ -30,6 +35,23 @@ class TestSecretValidation(unittest.TestCase):
         self.assertTrue(
             actual == expected,
             "Ожидалось сообщение о том, что секрет должен содержать уникальные цифры.",
+        )
+
+
+class TestGuessValidation(unittest.TestCase):
+    """Тесты валидации пользовательской догадки."""
+
+    def test_validate_guess_rejects_empty_input(self):
+        """Пустая строка должна отклоняться при вводе догадки."""
+        expected = "Догадка не должна быть пустой."
+        try:
+            validate_guess("")
+            actual = ""
+        except ValueError as error:
+            actual = str(error)
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось сообщение об ошибке для пустой строки догадки.",
         )
 
 
