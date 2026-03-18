@@ -73,6 +73,17 @@ class TestBullsAndCowsTurns(unittest.TestCase):
             "Ожидалось исключение о запрете новых ходов после завершения игры победой.",
         )
 
+    def test_stop_game_sets_stopped_by_user_status(self):
+        """Ручное завершение должно переводить игру в статус STOPPED_BY_USER."""
+        game = BullsAndCowsGame(secret="1234")
+        game.stop_game()
+        expected = "STOPPED_BY_USER"
+        actual = game.get_state()["status"]
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось, что stop_game установит статус STOPPED_BY_USER.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
