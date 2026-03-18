@@ -54,3 +54,8 @@ class BullsAndCowsGame:
         if bulls == WIN_BULLS_COUNT:
             self._status = STATUS_WON
         return result
+
+    def stop_game(self) -> None:
+        """Завершает игру по команде пользователя."""
+        if self._status == STATUS_ACTIVE:
+            self._status = STATUS_STOPPED_BY_USER
