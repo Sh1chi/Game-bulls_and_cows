@@ -1,5 +1,6 @@
 """Основная логика игры «Быки и коровы»."""
 
+from bulls_and_cows.models import AttemptRecord
 from bulls_and_cows.services import (
     calculate_bulls_and_cows,
     generate_secret,
@@ -23,7 +24,7 @@ class BullsAndCowsGame:
         self._secret = chosen_secret
         self._status = STATUS_ACTIVE
         self._attempts_count = 0
-        self._history: list = []
+        self._history: list[AttemptRecord] = []
 
     @staticmethod
     def _resolve_secret(secret: str | None) -> str:
@@ -52,8 +53,14 @@ class BullsAndCowsGame:
         validate_guess(guess)
         bulls, cows = calculate_bulls_and_cows(self._secret, guess)
         self._attempts_count += 1
-        result = {"attempt_number": self._attempts_count, "guess": guess, "bulls": bulls, "cows": cows}
-        self._history.append(result)
+        attempt_record = AttemptRecord(self._attempts_count, guess, bulls, cows)
+        result = {
+            "attempt_number": attempt_record.attempt_number,
+            "guess": attempt_record.guess,
+            "bulls": attempt_record.bulls,
+            "cows": attempt_record.cows,
+        }
+        self._history.append(attempt_record)
         if bulls == WIN_BULLS_COUNT:
             self._status = STATUS_WON
         return result
@@ -62,6 +69,10 @@ class BullsAndCowsGame:
         """Завершает игру по команде пользователя."""
         if self._status == STATUS_ACTIVE:
             self._status = STATUS_STOPPED_BY_USER
+
+    def get_history(self) -> list[AttemptRecord]:
+        """Возвращает копию истории попыток."""
+        return list(self._history)
 
     def is_active(self) -> bool:
         """Возвращает True, если игра активна."""
