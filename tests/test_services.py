@@ -62,10 +62,10 @@ class TestBullsAndCowsCalculator(unittest.TestCase):
     def test_calculate_returns_mixed_bulls_and_cows(self):
         """Смешанный случай должен корректно считать быков и коров."""
         expected = (1, 3)
-        actual = calculate_bulls_and_cows("1234", "1432")
+        actual = calculate_bulls_and_cows("1234", "1423")
         self.assertTrue(
             actual == expected,
-            "Ожидалось 1 бык и 3 коровы для секрета 1234 и догадки 1432.",
+            "Ожидалось 1 бык и 3 коровы для секрета 1234 и догадки 1423.",
         )
 
 
