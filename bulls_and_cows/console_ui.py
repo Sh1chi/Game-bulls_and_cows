@@ -2,6 +2,8 @@
 
 from collections.abc import Callable
 
+from bulls_and_cows.game import BullsAndCowsGame
+
 RULES_TEXT = [
     "Правила игры «Быки и коровы»:",
     "Угадайте секретное число из 4 уникальных цифр.",
@@ -14,10 +16,16 @@ EXIT_MESSAGE = "Работа программы завершена."
 class ConsoleGameUI:
     """Консольный слой взаимодействия с игроком."""
 
-    def __init__(self, input_func: Callable[[], str] = input, output_func: Callable[[str], None] = print):
+    def __init__(
+        self,
+        input_func: Callable[[], str] = input,
+        output_func: Callable[[str], None] = print,
+        game_factory: Callable[[], BullsAndCowsGame] = BullsAndCowsGame,
+    ):
         """Создаёт объект консольного интерфейса."""
         self._input = input_func
         self._output = output_func
+        self._game_factory = game_factory
 
     def show_rules(self) -> None:
         """Печатает краткие правила игры."""
@@ -27,7 +35,38 @@ class ConsoleGameUI:
     def run(self) -> None:
         """Запускает цикл стартового меню приложения."""
         self.show_rules()
-        self._output(MENU_PROMPT)
-        command = self._input().strip().lower()
-        if command == EXIT_COMMAND:
-            self._output(EXIT_MESSAGE)
+        while True:
+            self._output(MENU_PROMPT)
+            command = self._input().strip().lower()
+            if command == EXIT_COMMAND:
+                self._output(EXIT_MESSAGE)
+                return
+            if command == "новая":
+                self._play_single_game()
+                continue
+            self._output("Неизвестная команда меню. Введите «новая» или «выход».")
+
+    def _play_single_game(self) -> None:
+        """Запускает одну игровую сессию до завершения."""
+        game = self._game_factory()
+        self._output("Новая игра началась.")
+        while game.is_active():
+            attempt_number = game.get_state()["attempts_count"] + 1
+            self._output(f"Попытка №{attempt_number}. Введите догадку или команду «выход».")
+            user_input = self._input().strip().lower()
+            if user_input == EXIT_COMMAND:
+                game.stop_game()
+                self._output("Игра завершена по команде пользователя.")
+                return
+            try:
+                result = game.make_guess(user_input)
+            except ValueError as error:
+                self._output(str(error))
+                continue
+            self._output(
+                f"Результат: быки={result['bulls']}, коровы={result['cows']}."
+            )
+            if game.is_won():
+                attempts = game.get_state()["attempts_count"]
+                self._output(f"Победа! Вы угадали число за {attempts} попыток.")
+                return
