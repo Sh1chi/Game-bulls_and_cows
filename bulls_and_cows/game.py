@@ -1,6 +1,6 @@
 """Основная логика игры «Быки и коровы»."""
 
-from bulls_and_cows.models import AttemptRecord
+from bulls_and_cows.models import AttemptRecord, GameStateSnapshot
 from bulls_and_cows.services import (
     calculate_bulls_and_cows,
     generate_secret,
@@ -73,6 +73,17 @@ class BullsAndCowsGame:
     def get_history(self) -> list[AttemptRecord]:
         """Возвращает копию истории попыток."""
         return list(self._history)
+
+    def get_state_snapshot(self) -> GameStateSnapshot:
+        """Возвращает dataclass-снимок состояния игры."""
+        return GameStateSnapshot(
+            status=self._status,
+            attempts_count=self._attempts_count,
+            history=tuple(self._history),
+            is_active=self.is_active(),
+            is_won=self.is_won(),
+            is_stopped_by_user=self.is_stopped_by_user(),
+        )
 
     def is_active(self) -> bool:
         """Возвращает True, если игра активна."""

@@ -11,3 +11,15 @@ class AttemptRecord:
     guess: str
     bulls: int
     cows: int
+
+
+@dataclass(frozen=True)
+class GameStateSnapshot:
+    """Снимок текущего состояния игры."""
+
+    status: str
+    attempts_count: int
+    history: tuple[AttemptRecord, ...]
+    is_active: bool
+    is_won: bool
+    is_stopped_by_user: bool
