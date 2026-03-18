@@ -1,11 +1,14 @@
 """Основная логика игры «Быки и коровы»."""
 
+from bulls_and_cows.services import calculate_bulls_and_cows, validate_guess, validate_secret
+
 
 class BullsAndCowsGame:
     """Сущность одной игровой сессии."""
 
     def __init__(self, secret: str):
         """Создаёт игру с заданным четырёхзначным секретом."""
+        validate_secret(secret)
         self._secret = secret
         self._status = "ACTIVE"
         self._attempts_count = 0
@@ -22,3 +25,14 @@ class BullsAndCowsGame:
             "attempts_count": self._attempts_count,
             "history": list(self._history),
         }
+
+    def make_guess(self, guess: str) -> dict:
+        """Выполняет ход игрока и возвращает результат подсчёта."""
+        validate_guess(guess)
+        bulls, cows = calculate_bulls_and_cows(self._secret, guess)
+        self._attempts_count += 1
+        result = {"attempt_number": self._attempts_count, "guess": guess, "bulls": bulls, "cows": cows}
+        self._history.append(result)
+        if bulls == 4:
+            self._status = "WON"
+        return result
