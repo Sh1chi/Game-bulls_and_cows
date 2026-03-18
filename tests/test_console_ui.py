@@ -73,6 +73,23 @@ class TestConsoleGameUIMenu(unittest.TestCase):
             "Ожидалось, что команда «история» выведет русскоязычный заголовок истории попыток.",
         )
 
+    def test_run_handles_new_game_command_inside_active_game(self):
+        """Команда «новая» внутри активной игры должна завершать текущую сессию."""
+        output_buffer = io.StringIO()
+        commands = iter(["новая", "новая", "выход"])
+        ui = ConsoleGameUI(
+            input_func=lambda: next(commands),
+            output_func=lambda text: output_buffer.write(text + "\n"),
+            game_factory=lambda: BullsAndCowsGame(secret="1234"),
+        )
+        ui.run()
+        expected = True
+        actual = "Текущая сессия завершена. Возврат в меню новой игры." in output_buffer.getvalue()
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось сообщение о завершении текущей сессии при вводе команды «новая» во время игры.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
