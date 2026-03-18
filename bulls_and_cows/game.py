@@ -40,6 +40,9 @@ class BullsAndCowsGame:
             "status": self._status,
             "attempts_count": self._attempts_count,
             "history": list(self._history),
+            "is_active": self.is_active(),
+            "is_won": self.is_won(),
+            "is_stopped_by_user": self.is_stopped_by_user(),
         }
 
     def make_guess(self, guess: str) -> dict:
