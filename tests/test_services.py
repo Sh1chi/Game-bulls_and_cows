@@ -18,6 +18,19 @@ class TestSecretValidation(unittest.TestCase):
             "Ожидалось, что validate_secret не вызовет исключение для корректного секрета.",
         )
 
+    def test_validate_secret_rejects_repeated_digits(self):
+        """Секрет с повторяющимися цифрами должен отклоняться."""
+        expected = "Секрет должен содержать 4 уникальные цифры."
+        try:
+            validate_secret("1123")
+            actual = ""
+        except ValueError as error:
+            actual = str(error)
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось сообщение о том, что секрет должен содержать уникальные цифры.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
