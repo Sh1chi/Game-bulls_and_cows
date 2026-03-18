@@ -5,6 +5,11 @@ import random
 SECRET_LENGTH = 4
 
 
+def _count_common_digits(secret: str, guess: str) -> int:
+    """Считает количество общих цифр между секретом и догадкой."""
+    return sum(1 for digit in guess if digit in secret)
+
+
 def generate_secret(rng: random.Random | None = None) -> str:
     """Генерирует корректный секрет из 4 уникальных цифр."""
     randomizer = rng if rng is not None else random.Random()
@@ -24,6 +29,6 @@ def validate_secret(secret: str) -> None:
 def calculate_bulls_and_cows(secret: str, guess: str) -> tuple[int, int]:
     """Возвращает количество быков и коров для пары секрет/догадка."""
     bulls = sum(1 for index, digit in enumerate(guess) if secret[index] == digit)
-    common_digits = sum(1 for digit in guess if digit in secret)
+    common_digits = _count_common_digits(secret, guess)
     cows = common_digits - bulls
     return bulls, cows
