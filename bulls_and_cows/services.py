@@ -35,6 +35,8 @@ def validate_guess(guess: str) -> None:
     """Проверяет корректность пользовательской догадки."""
     if guess == "":
         raise ValueError("Догадка не должна быть пустой.")
+    if not _is_valid_four_unique_digits(guess):
+        raise ValueError("Догадка должна содержать 4 уникальные цифры.")
 
 
 def calculate_bulls_and_cows(secret: str, guess: str) -> tuple[int, int]:
