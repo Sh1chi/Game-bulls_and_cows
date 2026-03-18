@@ -65,6 +65,7 @@ class ConsoleGameUI:
                 self._output(str(error))
                 continue
             self._output(self._format_turn_result(result["bulls"], result["cows"]))
+            self._print_history(game)
             if game.is_won():
                 attempts = game.get_state()["attempts_count"]
                 self._output(f"Победа! Вы угадали число за {attempts} попыток.")
