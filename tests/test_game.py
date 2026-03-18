@@ -95,6 +95,18 @@ class TestBullsAndCowsTurns(unittest.TestCase):
             "Ожидалось состояние: не активна, не выиграна, завершена пользователем.",
         )
 
+    def test_get_history_returns_attempt_with_expected_content(self):
+        """История должна содержать запись о попытке с номером и результатом."""
+        game = BullsAndCowsGame(secret="1234")
+        game.make_guess("1243")
+        expected = (1, "1243", 2, 2)
+        first = game.get_history()[0]
+        actual = (first.attempt_number, first.guess, first.bulls, first.cows)
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось, что история сохранит номер попытки, догадку, быков и коров.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
