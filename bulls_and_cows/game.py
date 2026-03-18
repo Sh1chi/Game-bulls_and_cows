@@ -41,6 +41,8 @@ class BullsAndCowsGame:
 
     def make_guess(self, guess: str) -> dict:
         """Выполняет ход игрока и возвращает результат подсчёта."""
+        if self._status != "ACTIVE":
+            raise RuntimeError("Игра завершена. Новые ходы запрещены.")
         validate_guess(guess)
         bulls, cows = calculate_bulls_and_cows(self._secret, guess)
         self._attempts_count += 1
