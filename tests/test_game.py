@@ -33,5 +33,21 @@ class TestBullsAndCowsInitialState(unittest.TestCase):
         )
 
 
+class TestBullsAndCowsTurns(unittest.TestCase):
+    """Тесты игровых ходов."""
+
+    def test_make_guess_with_full_match_sets_win_and_attempt_count(self):
+        """Полное совпадение должно завершать игру победой."""
+        game = BullsAndCowsGame(secret="1234")
+        result = game.make_guess("1234")
+        state = game.get_state()
+        expected = (4, 0, "WON", 1)
+        actual = (result["bulls"], result["cows"], state["status"], state["attempts_count"])
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось: 4 быка, 0 коров, статус WON и 1 попытка после полного совпадения.",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
