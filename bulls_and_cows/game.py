@@ -5,7 +5,7 @@ class BullsAndCowsGame:
     """Сущность одной игровой сессии."""
 
     def __init__(self, secret: str):
-        """Создаёт игру с заданным секретом."""
+        """Создаёт игру с заданным четырёхзначным секретом."""
         self._secret = secret
 
     def get_secret_for_tests(self) -> str:
