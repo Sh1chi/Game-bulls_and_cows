@@ -103,6 +103,15 @@ class TestBullsAndCowsCalculator(unittest.TestCase):
             "Ожидалось 1 бык и 3 коровы для секрета 1234 и догадки 1423.",
         )
 
+    def test_calculate_returns_zero_when_no_matches(self):
+        """При отсутствии совпадений должно быть 0 быков и 0 коров."""
+        expected = (0, 0)
+        actual = calculate_bulls_and_cows("1234", "5678")
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось 0 быков и 0 коров, если ни одна цифра не совпала.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
