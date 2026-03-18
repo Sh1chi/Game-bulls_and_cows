@@ -56,17 +56,9 @@ class ConsoleGameUI:
             attempt_number = game.get_state()["attempts_count"] + 1
             self._output(f"Попытка №{attempt_number}. Введите догадку или команду «выход».")
             user_input = self._input().strip().lower()
-            if user_input == EXIT_COMMAND:
-                game.stop_game()
-                self._output("Игра завершена по команде пользователя.")
+            should_stop = self._handle_session_command(game, user_input)
+            if should_stop:
                 return
-            if user_input == NEW_GAME_COMMAND:
-                game.stop_game()
-                self._output("Текущая сессия завершена. Возврат в меню новой игры.")
-                return
-            if user_input == HISTORY_COMMAND:
-                self._print_history(game)
-                continue
             try:
                 result = game.make_guess(user_input)
             except ValueError as error:
@@ -77,6 +69,21 @@ class ConsoleGameUI:
                 attempts = game.get_state()["attempts_count"]
                 self._output(f"Победа! Вы угадали число за {attempts} попыток.")
                 return
+
+    def _handle_session_command(self, game: BullsAndCowsGame, user_input: str) -> bool:
+        """Обрабатывает специальные команды в активной игровой сессии."""
+        if user_input == EXIT_COMMAND:
+            game.stop_game()
+            self._output("Игра завершена по команде пользователя.")
+            return True
+        if user_input == NEW_GAME_COMMAND:
+            game.stop_game()
+            self._output("Текущая сессия завершена. Возврат в меню новой игры.")
+            return True
+        if user_input == HISTORY_COMMAND:
+            self._print_history(game)
+            return False
+        return False
 
     @staticmethod
     def _format_turn_result(bulls: int, cows: int) -> str:
