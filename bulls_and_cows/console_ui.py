@@ -63,10 +63,13 @@ class ConsoleGameUI:
             except ValueError as error:
                 self._output(str(error))
                 continue
-            self._output(
-                f"Результат: быки={result['bulls']}, коровы={result['cows']}."
-            )
+            self._output(self._format_turn_result(result["bulls"], result["cows"]))
             if game.is_won():
                 attempts = game.get_state()["attempts_count"]
                 self._output(f"Победа! Вы угадали число за {attempts} попыток.")
                 return
+
+    @staticmethod
+    def _format_turn_result(bulls: int, cows: int) -> str:
+        """Форматирует результат игрового хода."""
+        return f"Результат: быки={bulls}, коровы={cows}."
