@@ -9,7 +9,7 @@ class BullsAndCowsGame:
         self._secret = secret
         self._status = "ACTIVE"
         self._attempts_count = 0
-        self._history = []
+        self._history: list = []
 
     def get_secret_for_tests(self) -> str:
         """Возвращает секрет для тестов."""
