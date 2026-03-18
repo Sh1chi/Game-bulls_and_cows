@@ -23,6 +23,6 @@ def validate_secret(secret: str) -> None:
 
 def calculate_bulls_and_cows(secret: str, guess: str) -> tuple[int, int]:
     """Возвращает количество быков и коров для пары секрет/догадка."""
-    bulls = sum(1 for index, symbol in enumerate(guess) if secret[index] == symbol)
+    bulls = sum(1 for index, digit in enumerate(guess) if secret[index] == digit)
     cows = 0
     return bulls, cows
