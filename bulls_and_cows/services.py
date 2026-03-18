@@ -5,6 +5,11 @@ import random
 SECRET_LENGTH = 4
 
 
+def _is_valid_four_unique_digits(value: str) -> bool:
+    """Проверяет, что строка состоит из 4 уникальных цифр."""
+    return len(value) == SECRET_LENGTH and value.isdigit() and len(set(value)) == SECRET_LENGTH
+
+
 def _count_common_digits(secret: str, guess: str) -> int:
     """Считает количество общих цифр между секретом и догадкой."""
     return sum(1 for digit in guess if digit in secret)
@@ -22,7 +27,7 @@ def validate_secret(secret: str) -> None:
     """Проверяет корректность секрета."""
     if secret is None:
         raise ValueError("Секрет не должен быть пустым.")
-    if len(secret) != SECRET_LENGTH or not secret.isdigit() or len(set(secret)) != SECRET_LENGTH:
+    if not _is_valid_four_unique_digits(secret):
         raise ValueError("Секрет должен содержать 4 уникальные цифры.")
 
 
