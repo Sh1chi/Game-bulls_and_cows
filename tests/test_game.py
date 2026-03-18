@@ -58,6 +58,21 @@ class TestBullsAndCowsTurns(unittest.TestCase):
             "Ожидалось: 4 быка, 0 коров, статус WON и 1 попытка после полного совпадения.",
         )
 
+    def test_make_guess_is_forbidden_after_win(self):
+        """После победы новые ходы должны быть запрещены."""
+        game = BullsAndCowsGame(secret="1234")
+        game.make_guess("1234")
+        expected = "Игра завершена. Новые ходы запрещены."
+        try:
+            game.make_guess("5678")
+            actual = ""
+        except RuntimeError as error:
+            actual = str(error)
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось исключение о запрете новых ходов после завершения игры победой.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
