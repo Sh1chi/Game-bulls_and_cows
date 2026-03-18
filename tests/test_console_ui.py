@@ -4,6 +4,7 @@ import io
 import unittest
 
 from bulls_and_cows.console_ui import ConsoleGameUI
+from bulls_and_cows.game import BullsAndCowsGame
 
 
 class TestConsoleGameUIRules(unittest.TestCase):
@@ -36,6 +37,23 @@ class TestConsoleGameUIMenu(unittest.TestCase):
         self.assertTrue(
             actual == expected,
             "Ожидалось итоговое русскоязычное сообщение при завершении по команде выхода.",
+        )
+
+    def test_run_allows_new_game_and_prints_win_message(self):
+        """Команда новой игры и правильная догадка должны завершаться победным сообщением."""
+        output_buffer = io.StringIO()
+        commands = iter(["новая", "1234", "выход"])
+        ui = ConsoleGameUI(
+            input_func=lambda: next(commands),
+            output_func=lambda text: output_buffer.write(text + "\n"),
+            game_factory=lambda: BullsAndCowsGame(secret="1234"),
+        )
+        ui.run()
+        expected = True
+        actual = "Победа! Вы угадали число за 1 попыток." in output_buffer.getvalue()
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось русскоязычное сообщение о победе и количестве попыток после угадывания секрета.",
         )
 
 
