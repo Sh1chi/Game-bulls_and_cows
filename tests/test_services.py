@@ -1,8 +1,9 @@
 """Тесты сервисного слоя."""
 
+import random
 import unittest
 
-from bulls_and_cows.services import validate_secret
+from bulls_and_cows.services import generate_secret, validate_secret
 
 
 class TestSecretValidation(unittest.TestCase):
@@ -29,6 +30,20 @@ class TestSecretValidation(unittest.TestCase):
         self.assertTrue(
             actual == expected,
             "Ожидалось сообщение о том, что секрет должен содержать уникальные цифры.",
+        )
+
+
+class TestSecretGeneration(unittest.TestCase):
+    """Тесты генерации секрета."""
+
+    def test_generate_secret_returns_four_unique_digits(self):
+        """Автогенерация должна возвращать 4 уникальные цифры."""
+        secret = generate_secret(random.Random(1))
+        expected = True
+        actual = len(secret) == 4 and secret.isdigit() and len(set(secret)) == 4
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось, что generate_secret вернёт строку из 4 уникальных цифр.",
         )
 
 
