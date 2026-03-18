@@ -90,6 +90,23 @@ class TestConsoleGameUIMenu(unittest.TestCase):
             "Ожидалось сообщение о завершении текущей сессии при вводе команды «новая» во время игры.",
         )
 
+    def test_run_prints_history_after_each_correct_turn(self):
+        """После корректного хода интерфейс должен выводить историю попыток."""
+        output_buffer = io.StringIO()
+        commands = iter(["новая", "1243", "выход", "выход"])
+        ui = ConsoleGameUI(
+            input_func=lambda: next(commands),
+            output_func=lambda text: output_buffer.write(text + "\n"),
+            game_factory=lambda: BullsAndCowsGame(secret="1234"),
+        )
+        ui.run()
+        expected = True
+        actual = output_buffer.getvalue().count("История попыток:") >= 1
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось, что после корректного хода интерфейс автоматически напечатает историю попыток.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
