@@ -3,6 +3,8 @@
 import random
 
 SECRET_LENGTH = 4
+SECRET_VALIDATION_ERROR = "Секрет должен содержать 4 уникальные цифры."
+GUESS_VALIDATION_ERROR = "Догадка должна содержать 4 уникальные цифры."
 
 
 def _is_valid_four_unique_digits(value: str) -> bool:
@@ -28,7 +30,7 @@ def validate_secret(secret: str) -> None:
     if secret is None:
         raise ValueError("Секрет не должен быть пустым.")
     if not _is_valid_four_unique_digits(secret):
-        raise ValueError("Секрет должен содержать 4 уникальные цифры.")
+        raise ValueError(SECRET_VALIDATION_ERROR)
 
 
 def validate_guess(guess: str) -> None:
@@ -36,7 +38,7 @@ def validate_guess(guess: str) -> None:
     if guess == "":
         raise ValueError("Догадка не должна быть пустой.")
     if not _is_valid_four_unique_digits(guess):
-        raise ValueError("Догадка должна содержать 4 уникальные цифры.")
+        raise ValueError(GUESS_VALIDATION_ERROR)
 
 
 def calculate_bulls_and_cows(secret: str, guess: str) -> tuple[int, int]:
