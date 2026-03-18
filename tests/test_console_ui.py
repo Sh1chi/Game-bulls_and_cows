@@ -56,6 +56,23 @@ class TestConsoleGameUIMenu(unittest.TestCase):
             "Ожидалось русскоязычное сообщение о победе и количестве попыток после угадывания секрета.",
         )
 
+    def test_run_shows_history_by_history_command(self):
+        """Команда «история» во время игры должна выводить историю попыток."""
+        output_buffer = io.StringIO()
+        commands = iter(["новая", "1243", "история", "выход", "выход"])
+        ui = ConsoleGameUI(
+            input_func=lambda: next(commands),
+            output_func=lambda text: output_buffer.write(text + "\n"),
+            game_factory=lambda: BullsAndCowsGame(secret="1234"),
+        )
+        ui.run()
+        expected = True
+        actual = "История попыток:" in output_buffer.getvalue()
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось, что команда «история» выведет русскоязычный заголовок истории попыток.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
