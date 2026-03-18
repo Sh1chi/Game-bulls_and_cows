@@ -32,6 +32,16 @@ class TestBullsAndCowsInitialState(unittest.TestCase):
             "Ожидалось состояние ACTIVE, 0 попыток и пустая история в новой игре.",
         )
 
+    def test_new_game_can_be_created_with_auto_generated_secret(self):
+        """Игра должна создаваться без явного секрета с автогенерацией."""
+        game = BullsAndCowsGame()
+        expected = True
+        actual = len(game.get_secret_for_tests()) == 4
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось, что при создании без секрета игра автоматически сгенерирует 4-значный секрет.",
+        )
+
 
 class TestBullsAndCowsTurns(unittest.TestCase):
     """Тесты игровых ходов."""
