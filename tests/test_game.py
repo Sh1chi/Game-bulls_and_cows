@@ -84,6 +84,17 @@ class TestBullsAndCowsTurns(unittest.TestCase):
             "Ожидалось, что stop_game установит статус STOPPED_BY_USER.",
         )
 
+    def test_state_methods_reflect_stopped_status(self):
+        """Публичные методы статуса должны отражать ручное завершение."""
+        game = BullsAndCowsGame(secret="1234")
+        game.stop_game()
+        expected = (False, False, True)
+        actual = (game.is_active(), game.is_won(), game.is_stopped_by_user())
+        self.assertTrue(
+            actual == expected,
+            "Ожидалось состояние: не активна, не выиграна, завершена пользователем.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
