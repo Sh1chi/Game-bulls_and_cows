@@ -15,12 +15,17 @@ class BullsAndCowsGame:
 
     def __init__(self, secret: str | None = None):
         """Создаёт игру с заданным четырёхзначным секретом."""
-        chosen_secret = secret if secret is not None else generate_secret()
+        chosen_secret = self._resolve_secret(secret)
         validate_secret(chosen_secret)
         self._secret = chosen_secret
         self._status = "ACTIVE"
         self._attempts_count = 0
         self._history: list = []
+
+    @staticmethod
+    def _resolve_secret(secret: str | None) -> str:
+        """Возвращает переданный секрет или генерирует новый."""
+        return secret if secret is not None else generate_secret()
 
     def get_secret_for_tests(self) -> str:
         """Возвращает секрет для тестов."""
